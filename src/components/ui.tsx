@@ -1,0 +1,12 @@
+import { ReactNode } from 'react';
+import { ActivityIndicator, Image, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { colors } from '@/theme/colors';
+import type { Product } from '@/types/woocommerce';
+
+export const Screen = ({ children }: { children: ReactNode }) => <View style={styles.screen}>{children}</View>;
+export const Button = ({ title, onPress, secondary }: { title: string; onPress?: () => void; secondary?: boolean }) => <Pressable onPress={onPress} style={[styles.button, secondary && styles.secondary]}><Text style={[styles.buttonText, secondary && { color: colors.primary }]}>{title}</Text></Pressable>;
+export const Field = (p: { placeholder: string; value: string; onChangeText: (v: string) => void; secureTextEntry?: boolean }) => <TextInput placeholderTextColor={colors.muted} style={styles.field} {...p} />;
+export const Empty = ({ title }: { title: string }) => <View style={styles.center}><Text style={styles.muted}>{title}</Text></View>;
+export const Loader = () => <View style={styles.center}><ActivityIndicator color={colors.primary} /></View>;
+export const ProductCard = ({ product, onPress }: { product: Product; onPress: () => void }) => <Pressable onPress={onPress} style={styles.card}><Image source={{ uri: product.images?.[0]?.src }} style={styles.image} /><Text numberOfLines={2} style={styles.name}>{product.name}</Text><Text style={styles.price}>₹{product.price}</Text></Pressable>;
+const styles = StyleSheet.create({ screen: { flex: 1, backgroundColor: colors.cream, padding: 16 }, center: { flex: 1, alignItems: 'center', justifyContent: 'center' }, muted: { color: colors.muted }, button: { backgroundColor: colors.primary, padding: 15, borderRadius: 16, alignItems: 'center', marginVertical: 8 }, secondary: { backgroundColor: colors.blush, borderWidth: 1, borderColor: colors.border }, buttonText: { color: colors.white, fontWeight: '800' }, field: { backgroundColor: colors.white, borderColor: colors.border, borderWidth: 1, borderRadius: 14, padding: 14, marginVertical: 8, color: colors.ink }, card: { width: '48%', backgroundColor: colors.white, borderRadius: 20, padding: 10, marginBottom: 14, shadowColor: colors.ink, shadowOpacity: .08, shadowRadius: 12, elevation: 2 }, image: { height: 180, borderRadius: 16, backgroundColor: colors.blush }, name: { color: colors.ink, fontWeight: '700', marginTop: 10 }, price: { color: colors.primary, fontWeight: '900', marginTop: 6 } });

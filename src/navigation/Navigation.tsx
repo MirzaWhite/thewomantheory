@@ -1,0 +1,11 @@
+import { NavigationContainer } from '@react-navigation/native';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { Ionicons } from '@expo/vector-icons';
+import { colors } from '@/theme/colors';
+import { Splash, Login, Register, Home, Categories, ProductList, ProductDetails, Cart, Wishlist, Checkout, Orders, Profile, Settings } from '@/screens';
+
+export type RootStackParamList = { Splash: undefined; Tabs: undefined; Login: undefined; Register: undefined; ProductList: { categoryId?: number; title?: string } | undefined; ProductDetails: { productId: number }; Checkout: undefined; Settings: undefined };
+const Stack = createNativeStackNavigator<RootStackParamList>(); const Tab = createBottomTabNavigator();
+function Tabs(){ return <Tab.Navigator screenOptions={({route})=>({ tabBarActiveTintColor: colors.primary, headerStyle:{backgroundColor:colors.cream}, tabBarIcon:({color,size})=><Ionicons name={({Home:'home',Categories:'grid',Cart:'bag',Wishlist:'heart',Orders:'receipt',Profile:'person'} as any)[route.name] || 'ellipse'} color={color} size={size}/> })}><Tab.Screen name="Home" component={Home}/><Tab.Screen name="Categories" component={Categories}/><Tab.Screen name="Cart" component={Cart}/><Tab.Screen name="Wishlist" component={Wishlist}/><Tab.Screen name="Orders" component={Orders}/><Tab.Screen name="Profile" component={Profile}/></Tab.Navigator> }
+export function Navigation(){ return <NavigationContainer><Stack.Navigator screenOptions={{headerStyle:{backgroundColor:colors.cream}, headerTintColor:colors.ink}}><Stack.Screen name="Splash" component={Splash} options={{headerShown:false}}/><Stack.Screen name="Tabs" component={Tabs} options={{headerShown:false}}/><Stack.Screen name="Login" component={Login}/><Stack.Screen name="Register" component={Register}/><Stack.Screen name="ProductList" component={ProductList} options={({route})=>({title: route.params?.title ?? 'Products'})}/><Stack.Screen name="ProductDetails" component={ProductDetails} options={{title:'Details'}}/><Stack.Screen name="Checkout" component={Checkout}/><Stack.Screen name="Settings" component={Settings}/></Stack.Navigator></NavigationContainer> }
