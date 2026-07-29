@@ -1,0 +1,1 @@
+export const colors = { primary: '#7a3f37', primaryDark: '#4d2925', accent: '#c78f70', blush: '#f8f1ed', cream: '#fffaf6', ink: '#241a17', muted: '#7c6f6a', border: '#eadbd3', success: '#2f7d59', danger: '#b3261e', white: '#ffffff' };
